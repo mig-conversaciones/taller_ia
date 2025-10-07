@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expedición IA: Cocreando el Futuro del Aprendizaje</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Lordicon (Animated Icons) - Script still needed for other icons -->
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+    
+    <style>
+        /* Add smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Animation for sections fading in on scroll */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom styling for list markers */
+        .custom-list li::marker {
+            color: #818cf8;
+            font-weight: bold;
+        }
+
+        /* --- Interactive Flip Card Styles --- */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 18rem;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner,
+        .flip-card:focus-within .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 1rem;
+        }
+
+        .flip-card-front {
+            background-color: rgba(30, 41, 59, 0.9); /* bg-slate-800 with opacity */
+            border: 1px solid #334155; /* border-slate-700 */
+        }
+
+        .flip-card-back {
+            background-color: rgba(41, 53, 72, 0.95);
+            color: white;
+            transform: rotateY(180deg);
+            border: 2px solid;
+        }
+        
+        /* Background image with overlay */
+        .bg-image-section {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .bg-image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 1) 100%);
+            z-index: 1;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body class="text-slate-300 antialiased">
+
+    <!-- Container for the entire page -->
+    <div class="mx-auto">
+
+        <!-- Hero Section -->
+        <header class="min-h-screen flex flex-col justify-center items-center text-center bg-image-section" style="background-image: url('https://images.unsplash.com/photo-1526666923127-b2970f64b422?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.0.3');">
+            <div class="content-wrapper px-4 fade-in-section is-visible">
+                <h1 class="text-5xl md:text-7xl font-black mb-4">
+                    <span class="gradient-text">Expedición IA</span>
+                </h1>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-100 mb-6">Cocreando el Futuro del Aprendizaje</h2>
+                <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400">
+                    ¡Bienvenidos, instructores! Hoy no asistimos a una charla, nos embarcamos en una expedición. Juntos exploraremos un nuevo territorio lleno de posibilidades para transformar la forma en que enseñamos y aprendemos en el SENA.
+                </p>
+                <div class="mt-12 animate-bounce">
+                    <a href="#objetivo" aria-label="Ir a la sección de objetivo">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-slate-500 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8 md:py-16">
+            <!-- Mission Objective Section -->
+            <section id="objetivo" class="py-20 fade-in-section">
+                <div class="max-w-4xl mx-auto text-center bg-slate-800/50 p-8 md:p-12 rounded-2xl border border-slate-700">
+                    <h3 class="text-lg font-bold uppercase tracking-wider text-indigo-400 mb-4">Objetivo de la Misión</h3>
+                    <p class="text-2xl md:text-3xl font-bold text-slate-100 leading-tight">
+                        Familiarizarnos con el uso de la <span class="gradient-text">Inteligencia Artificial Generativa</span> como una herramienta práctica y poderosa para potenciar nuestras labores de enseñanza.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Rules of the Game Section -->
+            <section id="reglas" class="py-20 fade-in-section">
+                <h2 class="text-4xl font-bold text-center mb-12 text-slate-100">Bitácora de Expedición</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Rule Card 1: Flip Card -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <lord-icon src="https://cdn.lordicon.com/surjmvno.json" trigger="hover" colors="primary:#38bdf8,secondary:#ffffff" style="width:60px;height:60px"></lord-icon>
+                                <h4 class="font-bold text-2xl text-slate-100 mt-4">Curiosidad como Brújula</h4>
+                            </div>
+                            <div class="flip-card-back border-sky-400">
+                                <h4 class="font-bold text-xl mb-2 text-slate-100">Curiosidad como Brújula</h4>
+                                <p class="text-slate-300">La pregunta es nuestra herramienta más valiosa. Si lo piensas, ¡pregúntalo!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rule Card 2: Flip Card (INLINE SVG) -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="text-indigo-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                    </svg>
+                                </div>
+                                <h4 class="font-bold text-2xl text-slate-100 mt-4">Tripulación, no Pasajeros</h4>
+                            </div>
+                            <div class="flip-card-back border-indigo-400">
+                                <h4 class="font-bold text-xl mb-2 text-slate-100">Tripulación, no Pasajeros</h4>
+                                <p class="text-slate-300">Todos somos exploradores activos. Colaboramos y construimos juntos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rule Card 3: Flip Card -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <lord-icon src="https://cdn.lordicon.com/wloilxuq.json" trigger="hover" colors="primary:#c084fc,secondary:#ffffff" style="width:60px;height:60px"></lord-icon>
+                                <h4 class="font-bold text-2xl text-slate-100 mt-4">Manos al Teclado</h4>
+                            </div>
+                            <div class="flip-card-back border-fuchsia-400">
+                                <h4 class="font-bold text-xl mb-2 text-slate-100">Manos al Teclado</h4>
+                                <p class="text-slate-300">Aprenderemos haciendo, experimentando directamente con las herramientas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rule Card 4: Flip Card -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <lord-icon src="https://cdn.lordicon.com/ejxwvtlg.json" trigger="hover" colors="primary:#f59e0b,secondary:#ffffff" style="width:60px;height:60px"></lord-icon>
+                                <h4 class="font-bold text-2xl text-slate-100 mt-4">Mentalidad de Prototipo</h4>
+                            </div>
+                            <div class="flip-card-back border-amber-400">
+                                <h4 class="font-bold text-xl mb-2 text-slate-100">Mentalidad de Prototipo</h4>
+                                <p class="text-slate-300">No buscamos perfección, buscamos aprendizaje. Celebramos los intentos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rule Card 5: Flip Card (CORRECTED WITH INLINE SVG) -->
+                    <div class="flip-card" tabindex="0">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="text-emerald-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                        <polyline points="16 6 12 2 8 6"></polyline>
+                                        <line x1="12" y1="2" x2="12" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <h4 class="font-bold text-2xl text-slate-100 mt-4">Comparte tu Mapa</h4>
+                            </div>
+                            <div class="flip-card-back border-emerald-400">
+                                <h4 class="font-bold text-xl mb-2 text-slate-100">Comparte tu Mapa</h4>
+                                <p class="text-slate-300">Si descubres algo brillante, ¡compártelo con la tripulación!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Deliverable Section -->
+            <section id="entregable" class="py-20 fade-in-section bg-image-section rounded-2xl" style="background-image: url('https://images.unsplash.com/photo-1556075798-4825dfaaf498?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3');">
+                <div class="content-wrapper max-w-4xl mx-auto text-center px-4">
+                    <h3 class="text-lg font-bold uppercase tracking-wider text-fuchsia-400 mb-4">El Tesoro</h3>
+                    <h2 class="text-4xl font-bold text-center mb-8 text-slate-100">Nuestro Entregable de la Tarde</h2>
+                    <div class="bg-slate-800/80 backdrop-blur-sm p-8 md:p-12 rounded-2xl border border-slate-700 text-left">
+                        <p class="text-slate-300 mb-6 text-lg">Al final de nuestra expedición, cada equipo de exploradores habrá diseñado y documentado un <strong class="text-slate-100">prototipo de una actividad de aprendizaje para sus aprendices, potenciada con IA Generativa.</strong></p>
+                        <p class="text-slate-300 mb-6 text-lg">Este prototipo deberá incluir:</p>
+                        <ol class="list-decimal list-inside space-y-4 text-lg custom-list text-slate-300">
+                            <li><strong>Nombre y Objetivo</strong> de la actividad.</li>
+                            <li><strong>Descripción del paso a paso</strong> para el aprendiz.</li>
+                            <li><strong>Herramientas de IA</strong> utilizadas (y para qué).</li>
+                            <li><strong>Ejemplo de un resultado</strong> o producto creado con la IA.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Navigation to Next Artifact -->
+            <section id="siguiente-artefacto" class="py-20 text-center fade-in-section">
+                <h2 class="text-3xl font-bold text-slate-100 mb-4">¿Listos para el siguiente paso?</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto mb-8">
+                    Ahora que hemos sentado las bases de nuestra expedición, es hora de conocer a nuestros primeros guías en este viaje de IA.
+                </p>
+                <a href="./la-dama-y-el-caballero.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                    Continuar a "La Dama y el Caballero"
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center py-12 border-t border-slate-800 fade-in-section">
+            <p class="text-slate-500">¡Que comience la expedición!</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // JavaScript to handle the fade-in animation on scroll
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll('.fade-in-section');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+	</footer>
+</body>
+</html>

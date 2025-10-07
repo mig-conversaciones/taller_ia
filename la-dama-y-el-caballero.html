@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Dama y el Caballero - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Add smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #f472b6, #c084fc, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        /* Animation for sections fading in */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Styles for the reveal content */
+        .reveal-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out, margin-top 0.7s ease-in-out;
+        }
+
+        /* Floating animation for emojis */
+        @keyframes float {
+            0% { transform: translateY(0) scale(0); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+        }
+
+        .floating-emoji {
+            position: absolute;
+            bottom: 0;
+            animation: float 2s ease-out forwards;
+            pointer-events: none; /* Make sure they don't block clicks */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Container for the entire page -->
+    <div class="container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16 fade-in-section">
+            <h1 class="text-5xl md:text-7xl font-black mb-4">
+                <span class="gradient-text">La Dama y el Caballero</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-400">
+                Para mantener la energía de la tripulación, tenemos dos protocolos especiales durante nuestra expedición.
+            </p>
+        </header>
+
+        <!-- Main Dynamic Section -->
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 fade-in-section" style="--delay: 0.2s;">
+            
+            <!-- La Dama Card -->
+            <div id="dama-card" class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                <div class="text-pink-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7h-1a2 2 0 0 0-2 2v1h-1a2 2 0 0 0-2 2v1H9a2 2 0 0 0-2 2v1H5a2 2 0 0 0-2 2h18a2 2 0 0 0-2-2h-2a2 2 0 0 0-2-2h-1a2 2 0 0 0-2-2h-1a2 2 0 0 0-2-2Z"/><path d="M14 4a2 2 0 0 0-2-2h-1a2 2 0 0 0-2 2v2h5Z"/></svg>
+                </div>
+                <h2 class="text-4xl font-bold text-slate-100 mt-4">La Dama</h2>
+                <p class="text-slate-400 mt-2">La mujer más joven de la expedición.</p>
+                <button onclick="reveal('dama')" class="mt-6 bg-pink-500/20 text-pink-300 border border-pink-500/30 font-semibold py-2 px-5 rounded-lg hover:bg-pink-500/40 transition-colors">Revelar Protocolo</button>
+                <div id="dama-reveal" class="reveal-content w-full">
+                    <p class="text-slate-300 text-lg mt-6">Cuando el líder de la expedición diga:</p>
+                    <button id="dama-action" class="text-2xl font-bold my-4 text-pink-300 p-3 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition-colors">"¡Besos a la damita!"</button>
+                    <p class="text-slate-300 text-lg">Ella se pondrá de pie y los demás enviarán un beso a distancia.</p>
+                </div>
+            </div>
+
+            <!-- El Caballero Card -->
+            <div id="caballero-card" class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 flex flex-col items-center text-center">
+                <div class="text-sky-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"></path></svg>
+                </div>
+                <h2 class="text-4xl font-bold text-slate-100 mt-4">El Caballero</h2>
+                <p class="text-slate-400 mt-2">El hombre más alto de la expedición.</p>
+                <button onclick="reveal('caballero')" class="mt-6 bg-sky-500/20 text-sky-300 border border-sky-500/30 font-semibold py-2 px-5 rounded-lg hover:bg-sky-500/40 transition-colors">Revelar Protocolo</button>
+                <div id="caballero-reveal" class="reveal-content w-full">
+                    <p class="text-slate-300 text-lg mt-6">Cuando el líder de la expedición diga:</p>
+                    <button id="caballero-action" class="text-2xl font-bold my-4 text-sky-300 p-3 rounded-lg bg-slate-700/50 hover:bg-slate-700 transition-colors">"¡Saludo al caballero!"</button>
+                    <p class="text-slate-300 text-lg">Él se pondrá de pie y los demás le harán un saludo militar.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Navigation Section -->
+        <footer class="mt-20 flex flex-col sm:flex-row justify-center items-center gap-6 text-center fade-in-section" style="--delay: 0.4s;">
+            <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver al Inicio
+            </a>
+            <a href="./activador1.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                Continuar a "Activador 1"
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        // --- Fade in sections on scroll ---
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            sections.forEach(section => observer.observe(section));
+        });
+
+        // --- Reveal content function ---
+        function reveal(type) {
+            const content = document.getElementById(`${type}-reveal`);
+            const button = content.previousElementSibling;
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                content.style.marginTop = '0';
+                button.textContent = 'Revelar Protocolo';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.marginTop = '1.5rem';
+                button.textContent = 'Ocultar Protocolo';
+            }
+        }
+        
+        // --- Interactive emoji animations ---
+        const damaButton = document.getElementById('dama-action');
+        const caballeroButton = document.getElementById('caballero-action');
+        const damaCard = document.getElementById('dama-card');
+        const caballeroCard = document.getElementById('caballero-card');
+
+        damaButton.addEventListener('click', () => {
+            for (let i = 0; i < 10; i++) {
+                createFloatingEmoji('😘', damaCard);
+            }
+        });
+
+        caballeroButton.addEventListener('click', () => {
+            for (let i = 0; i < 10; i++) {
+                createFloatingEmoji('🫡', caballeroCard);
+            }
+        });
+
+        function createFloatingEmoji(emoji, container) {
+            const emojiEl = document.createElement('div');
+            emojiEl.textContent = emoji;
+            emojiEl.className = 'floating-emoji text-3xl';
+            emojiEl.style.left = `${Math.random() * 80 + 10}%`; // Random horizontal position
+            emojiEl.style.animationDelay = `${Math.random() * 0.5}s`;
+            container.appendChild(emojiEl);
+            
+            // Remove emoji from DOM after animation ends
+            emojiEl.addEventListener('animationend', () => {
+                emojiEl.remove();
+            });
+        }
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+</body>
+</html>

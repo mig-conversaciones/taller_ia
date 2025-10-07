@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Arte de Preguntar - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #34d399, #22d3ee, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Modal styles */
+        .modal-overlay {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+
+        /* Acronym Card Styles */
+        .acronym-card {
+            transition: all 0.3s ease;
+            border: 2px solid #334155; /* border-slate-700 */
+        }
+        .acronym-card.is-active {
+            border-color: var(--active-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(var(--active-rgb), 0.2);
+        }
+
+        .reveal-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, opacity 0.4s ease-in-out, padding-top 0.5s ease-in-out;
+        }
+        .acronym-card.is-active .reveal-content {
+            opacity: 1;
+            padding-top: 1rem; /* mt-4 */
+        }
+
+        /* --- Accordion Comparison Styles --- */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding-top 0.5s ease-in-out, padding-bottom 0.5s ease-in-out;
+        }
+        .accordion-button.is-active {
+            background-color: #334155; /* bg-slate-700 */
+        }
+
+        /* Comparison Box Styles */
+        .prompt-box {
+            background-color: #1e293b; /* bg-slate-800 */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid #475569; /* border-slate-600 */
+            font-family: monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+        .response-box {
+            background-color: #1e293b; /* bg-slate-800 */
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="container mx-auto px-4 py-8 md:py-16 transition-all duration-300">
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-black mb-2">
+                <span class="gradient-text">La Clave del Diálogo</span>
+            </h1>
+            <button onclick="openModal()" class="inline-flex items-center text-slate-400 hover:text-cyan-400 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                ¿Por qué el chat lo cambió todo?
+            </button>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400 mt-4">
+                Comunicarse con una IA es una habilidad. Dominar la estructura de un buen `prompt` es el secreto para obtener resultados extraordinarios.
+            </p>
+        </header>
+
+        <!-- Acronym Section -->
+        <section class="max-w-5xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-center">
+                <!-- R de Rol -->
+                <div class="acronym-card bg-slate-800/50 p-4 rounded-2xl cursor-pointer" style="--active-color: #38bdf8; --active-rgb: 56, 189, 248;" onclick="toggleAcronym(this)">
+                    <p class="text-6xl font-black text-sky-400">R</p>
+                    <p class="text-2xl font-bold text-slate-100 mt-1">Rol</p>
+                    <div class="reveal-content text-left text-sm text-slate-400">Asigna un papel a la IA. "Actúa como un biólogo experto", "Eres un guionista de cine", "Compórtate como un traductor profesional".</div>
+                </div>
+                <!-- C de Contexto -->
+                <div class="acronym-card bg-slate-800/50 p-4 rounded-2xl cursor-pointer" style="--active-color: #818cf8; --active-rgb: 129, 140, 248;" onclick="toggleAcronym(this)">
+                    <p class="text-6xl font-black text-indigo-400">C</p>
+                    <p class="text-2xl font-bold text-slate-100 mt-1">Contexto</p>
+                    <div class="reveal-content text-left text-sm text-slate-400">Dale la información de fondo que necesita. "Estoy preparando un taller para instructores", "Mi público objetivo son jóvenes de 15 años".</div>
+                </div>
+                <!-- T de Tarea -->
+                <div class="acronym-card bg-slate-800/50 p-4 rounded-2xl cursor-pointer" style="--active-color: #c084fc; --active-rgb: 192, 132, 252;" onclick="toggleAcronym(this)">
+                    <p class="text-6xl font-black text-fuchsia-400">T</p>
+                    <p class="text-2xl font-bold text-slate-100 mt-1">Tarea</p>
+                    <div class="reveal-content text-left text-sm text-slate-400">Sé explícito en lo que necesitas que haga. "Crea una tabla", "Genera 5 ideas", "Resume este texto en 3 puntos clave", "Escribe el código para...".</div>
+                </div>
+                <!-- F de Formato -->
+                <div class="acronym-card bg-slate-800/50 p-4 rounded-2xl cursor-pointer" style="--active-color: #f472b6; --active-rgb: 244, 114, 182;" onclick="toggleAcronym(this)">
+                    <p class="text-6xl font-black text-pink-400">F</p>
+                    <p class="text-2xl font-bold text-slate-100 mt-1">Formato</p>
+                    <div class="reveal-content text-left text-sm text-slate-400">Define cómo quieres la respuesta. "En formato JSON", "Como una lista con viñetas", "En un párrafo de no más de 100 palabras".</div>
+                </div>
+                <!-- t de Tono -->
+                <div class="acronym-card bg-slate-800/50 p-4 rounded-2xl cursor-pointer" style="--active-color: #34d399; --active-rgb: 52, 211, 153;" onclick="toggleAcronym(this)">
+                    <p class="text-6xl font-black text-emerald-400">T<sub class="text-4xl">t</sub></p>
+                    <p class="text-2xl font-bold text-slate-100 mt-1">Tono</p>
+                    <div class="reveal-content text-left text-sm text-slate-400">Especifica el estilo de la comunicación. "Usa un tono formal y académico", "Sé amigable y cercano", "Escribe con un toque de humor".</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Section -->
+        <section class="max-w-4xl mx-auto mt-16">
+            <h2 class="text-3xl font-bold text-center text-slate-100 mb-8">La Diferencia en la Práctica</h2>
+            <div class="bg-slate-800/30 rounded-lg border border-slate-700 overflow-hidden">
+                <!-- Accordion Item 1: Simple -->
+                <div>
+                    <button onclick="toggleAccordion(this)" class="accordion-button is-active w-full p-4 flex justify-between items-center text-left text-xl font-bold text-rose-400 transition-colors">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block mr-2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            Prompt Sencillo
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6">
+                            <div class="prompt-box">"Haz un post sobre IA para redes sociales."</div>
+                            <h4 class="font-semibold text-slate-300 mt-4">Resultado Típico:</h4>
+                            <div class="response-box mt-2 border-rose-400/50 text-slate-400">"La inteligencia artificial está cambiando el mundo. Es una tecnología increíble. #IA #Tecnologia #Futuro"</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Accordion Item 2: Structured -->
+                <div class="border-t border-slate-700">
+                     <button onclick="toggleAccordion(this)" class="accordion-button w-full p-4 flex justify-between items-center text-left text-xl font-bold text-emerald-400 transition-colors">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="inline-block mr-2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Prompt Estructurado (RCTFt)
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6">
+                            <div class="prompt-box text-slate-300 text-left">
+                                <ul class="space-y-1">
+                                    <li><span class="text-sky-400 font-semibold">Rol:</span> Experto en marketing digital para educación.</li>
+                                    <li><span class="text-indigo-400 font-semibold">Contexto:</span> El público son instructores SENA.</li>
+                                    <li><span class="text-fuchsia-400 font-semibold">Tarea:</span> Genera 1 idea de post para LinkedIn.</li>
+                                    <li><span class="text-pink-400 font-semibold">Formato:</span> Título, 2 párrafos y 3 hashtags.</li>
+                                    <li><span class="text-emerald-400 font-semibold">Tono:</span> Inspirador y profesional.</li>
+                                </ul>
+                            </div>
+                            <h4 class="font-semibold text-slate-300 mt-4">Resultado Óptimo:</h4>
+                            <div class="response-box mt-2 border-emerald-400/50 text-slate-300 text-left">
+                                <p class="font-bold">Título: 🚀 De la Tiza al Algoritmo: La IA como tu nuevo Aliado en el Aula</p>
+                                <p class="mt-2">Compañeros instructores, la IA Generativa no viene a reemplazarnos, sino a potenciar nuestra labor...<br>#EducacionSENA #InnovacionEducativa #InteligenciaArtificial</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Section -->
+        <footer class="w-full mt-16 flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./comunicacion_real.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver
+            </a>
+            <a href="./temporizador.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                Continuar la Expedición
+            </a>
+        </footer>
+    </div>
+    
+    <!-- Modal for ChatGPT explanation: Starts hidden -->
+    <div id="chatgpt-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div onclick="closeModal()" class="modal-overlay absolute inset-0 bg-slate-900/80 backdrop-blur-sm opacity-0"></div>
+        <div class="modal-content bg-slate-800 w-full max-w-2xl p-8 rounded-2xl border border-slate-700 shadow-2xl opacity-0 scale-95">
+            <h2 class="text-3xl font-bold text-slate-100 mb-4">El Momento ChatGPT</h2>
+            <div class="text-slate-300 space-y-4 text-lg">
+                <p>ChatGPT no revolucionó el mundo solo por su tecnología, sino por su <strong class="text-cyan-400">interfaz</strong>. Por primera vez, una IA muy potente nos habló en nuestro propio idioma: el chat.</p>
+                <p>Al usar un chat, instintivamente aplicamos el modelo de comunicación que ya conocemos: un <strong class="text-slate-100">Emisor</strong> (nosotros) envía un <strong class="text-slate-100">Mensaje</strong> (`prompt`) a un <strong class="text-slate-100">Receptor</strong> (la IA) a través de un <strong class="text-slate-100">Canal</strong> (la caja de texto).</p>
+                <p>Esta simpleza hizo que la IA avanzada fuera accesible para todos, pero también reveló un nuevo desafío: la calidad de nuestra comunicación <strong class="text-cyan-400">determina</strong> la calidad de la respuesta.</p>
+            </div>
+            <div class="mt-6 text-right">
+                <button onclick="closeModal()" class="bg-indigo-600 text-white font-bold py-2 px-5 rounded-lg hover:bg-indigo-500 transition-colors">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('chatgpt-modal');
+        const mainContent = document.getElementById('main-content');
+
+        function openModal() {
+            mainContent.classList.add('blur-sm');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.querySelector('.modal-overlay').classList.add('opacity-100');
+                modal.querySelector('.modal-content').classList.add('opacity-100', 'scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.querySelector('.modal-overlay').classList.remove('opacity-100');
+            modal.querySelector('.modal-content').classList.remove('opacity-100', 'scale-100');
+            mainContent.classList.remove('blur-sm');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function toggleAcronym(cardElement) {
+            const content = cardElement.querySelector('.reveal-content');
+            const wasActive = cardElement.classList.contains('is-active');
+
+            document.querySelectorAll('.acronym-card.is-active').forEach(activeCard => {
+                if (activeCard !== cardElement) {
+                    activeCard.classList.remove('is-active');
+                    activeCard.querySelector('.reveal-content').style.maxHeight = null;
+                }
+            });
+
+            if (wasActive) {
+                cardElement.classList.remove('is-active');
+                content.style.maxHeight = null;
+            } else {
+                cardElement.classList.add('is-active');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            const allButtons = button.closest('div.overflow-hidden').querySelectorAll('.accordion-button');
+            const allContents = button.closest('div.overflow-hidden').querySelectorAll('.accordion-content');
+            const wasActive = button.classList.contains('is-active');
+
+            allButtons.forEach(btn => {
+                btn.classList.remove('is-active');
+                btn.querySelector('svg:last-child').classList.remove('rotate-180');
+            });
+            allContents.forEach(cont => {
+                cont.style.maxHeight = null;
+            });
+
+            if (!wasActive) {
+                button.classList.add('is-active');
+                button.querySelector('svg:last-child').classList.add('rotate-180');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        }
+        
+        // Open the first accordion item by default
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstAccordionButton = document.querySelector('.accordion-button');
+            if(firstAccordionButton) {
+                const content = firstAccordionButton.nextElementSibling;
+                firstAccordionButton.classList.add('is-active');
+                firstAccordionButton.querySelector('svg:last-child').classList.add('rotate-180');
+                content.style.maxHeight = content.scrollHeight + "px";
+            }
+        });
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+</body>
+</html>

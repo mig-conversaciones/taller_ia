@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback de la Expedición - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Star Rating Styles */
+        .star-rating .star {
+            color: #475569; /* slate-600 */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .star-rating:hover .star {
+            color: #facc15; /* yellow-400 */
+        }
+        .star-rating .star:hover ~ .star {
+            color: #475569; /* slate-600 */
+        }
+        .star-rating .star.selected,
+        .star-rating .star.selected ~ .star {
+            color: #facc15; /* yellow-400 */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="min-h-screen flex flex-col justify-center items-center container mx-auto px-4 py-16">
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">Bitácora Final</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400">
+                Tu opinión es el tesoro más valioso de esta expedición. Ayúdanos a mejorar compartiendo tu experiencia.
+            </p>
+        </header>
+
+        <!-- Feedback Form -->
+        <section class="w-full max-w-2xl">
+            <form id="feedback-form" class="bg-slate-800/50 p-8 rounded-2xl border border-slate-700 space-y-6">
+                
+                <div>
+                    <label class="font-bold text-slate-100">1. En general, ¿cómo calificarías el taller?</label>
+                    <div class="star-rating flex flex-row-reverse justify-end mt-2" data-name="valoracion_general">
+                        <input type="radio" name="valoracion_general" value="5" class="hidden" id="gen-5"><label for="gen-5" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="valoracion_general" value="4" class="hidden" id="gen-4"><label for="gen-4" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="valoracion_general" value="3" class="hidden" id="gen-3"><label for="gen-3" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="valoracion_general" value="2" class="hidden" id="gen-2"><label for="gen-2" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="valoracion_general" value="1" class="hidden" id="gen-1"><label for="gen-1" class="star text-4xl">&#9733;</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="parte_valiosa" class="font-bold text-slate-100">2. ¿Qué parte de la expedición fue más valiosa para ti?</label>
+                    <input type="text" id="parte_valiosa" name="parte_valiosa" class="w-full mt-2 bg-slate-700 border border-slate-600 rounded-lg p-2 text-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none">
+                </div>
+                
+                <div>
+                    <label for="aplicabilidad" class="font-bold text-slate-100">3. ¿Qué tan aplicable encuentras lo aprendido para tu labor como instructor?</label>
+                     <div class="star-rating flex flex-row-reverse justify-end mt-2" data-name="aplicabilidad">
+                        <input type="radio" name="aplicabilidad" value="5" class="hidden" id="app-5"><label for="app-5" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="aplicabilidad" value="4" class="hidden" id="app-4"><label for="app-4" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="aplicabilidad" value="3" class="hidden" id="app-3"><label for="app-3" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="aplicabilidad" value="2" class="hidden" id="app-2"><label for="app-2" class="star text-4xl">&#9733;</label>
+                        <input type="radio" name="aplicabilidad" value="1" class="hidden" id="app-1"><label for="app-1" class="star text-4xl">&#9733;</label>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="sugerencias" class="font-bold text-slate-100">4. ¿Qué sugerencias tienes para mejorar futuras expediciones?</label>
+                    <textarea id="sugerencias" name="sugerencias" rows="4" class="w-full mt-2 bg-slate-700 border border-slate-600 rounded-lg p-2 text-slate-200 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"></textarea>
+                </div>
+
+                <div class="text-center pt-4">
+                    <button type="submit" id="submit-btn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-3 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                        Enviar Feedback
+                    </button>
+                    <p id="form-status" class="mt-4 text-sm h-5"></p>
+                </div>
+
+            </form>
+        </section>
+        
+        <!-- Setup Instructions -->
+        <section class="w-full max-w-2xl mt-12 text-sm text-slate-400 text-center">
+            <h4 class="font-bold text-slate-300">Nota para el Instructor:</h4>
+            <p>Para conectar este formulario a un Google Sheet, sigue las instrucciones en los comentarios del código.</p>
+        </section>
+    </div>
+
+    <script>
+        /*
+        --- INSTRUCCIONES PARA CONECTAR A GOOGLE SHEETS ---
+
+        1.  CREA UNA HOJA DE CÁLCULO DE GOOGLE:
+            - Ve a sheets.google.com y crea una nueva hoja de cálculo.
+            - En la primera fila (fila 1), escribe los siguientes encabezados, cada uno en una columna separada:
+              Timestamp, ValoracionGeneral, ParteValiosa, Aplicabilidad, Sugerencias
+
+        2.  CREA UN SCRIPT DE GOOGLE APPS:
+            - En tu hoja de cálculo, ve a "Extensiones" > "Apps Script".
+            - Borra cualquier código que aparezca en el editor y pega el siguiente código:
+            
+            function doPost(e) {
+              try {
+                var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+                var data = JSON.parse(e.postData.contents);
+                var timestamp = new Date();
+                
+                sheet.appendRow([
+                  timestamp,
+                  data.valoracion_general || '',
+                  data.parte_valiosa || '',
+                  data.aplicabilidad || '',
+                  data.sugerencias || ''
+                ]);
+                
+                return ContentService
+                  .createTextOutput(JSON.stringify({ result: 'success' }))
+                  .setMimeType(ContentService.MimeType.JSON);
+              } catch (error) {
+                return ContentService
+                  .createTextOutput(JSON.stringify({ result: 'error', error: error.toString() }))
+                  .setMimeType(ContentService.MimeType.JSON);
+              }
+            }
+
+        3.  IMPLEMENTA EL SCRIPT COMO APLICACIÓN WEB:
+            - Guarda el proyecto del script (ponle un nombre como "FeedbackTaller").
+            - Haz clic en el botón "Implementar" (arriba a la derecha) y selecciona "Nueva implementación".
+            - En la ventana que aparece, haz clic en el icono del engranaje ("Seleccionar tipo") y elige "Aplicación web".
+            - En "Quién tiene acceso", selecciona "Cualquier persona".
+            - Haz clic en "Implementar".
+            - Google te pedirá que autorices los permisos. Acepta y permite el acceso.
+            - Al final, te dará una "URL de la aplicación web". ¡Copia esa URL!
+
+        4.  PEGA LA URL EN EL CÓDIGO DE ABAJO:
+            - Reemplaza la cadena "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT" en la variable `SCRIPT_URL` con la URL que acabas de copiar.
+        */
+
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwfQ803LWo1q49aVeQk42UldFQ_U-vXBgEyKwYSVDV4pPP3XB1cU5tCaJv8_efoLNI/exec"; 
+
+        const form = document.getElementById('feedback-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const formStatus = document.getElementById('form-status');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Enviando...';
+            formStatus.textContent = '';
+
+            const formData = new FormData(form);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // Get star rating values
+            const generalRating = document.querySelector('input[name="valoracion_general"]:checked');
+            const appRating = document.querySelector('input[name="aplicabilidad"]:checked');
+            data.valoracion_general = generalRating ? generalRating.value : '';
+            data.aplicabilidad = appRating ? appRating.value : '';
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // Important for sending to Google Apps Script
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(data)
+            })
+            .then(res => {
+                formStatus.textContent = "¡Gracias por tu feedback!";
+                formStatus.style.color = "#34d399"; // emerald-400
+                form.reset();
+                document.querySelectorAll('.star').forEach(s => s.classList.remove('selected'));
+            })
+            .catch(error => {
+                formStatus.textContent = "Error al enviar. Inténtalo de nuevo.";
+                formStatus.style.color = "#f472b6"; // rose-400
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Enviar Feedback';
+            });
+        });
+
+        // Star rating interactivity
+        document.querySelectorAll('.star-rating').forEach(rating => {
+            const stars = rating.querySelectorAll('.star');
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const radio = document.getElementById(star.getAttribute('for'));
+                    radio.checked = true;
+                    
+                    stars.forEach(s => s.classList.remove('selected'));
+                    star.classList.add('selected');
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>

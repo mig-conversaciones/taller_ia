@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activador 1 - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Add smooth scrolling behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #f59e0b, #facc15, #eab308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        /* Styles for the reveal content */
+        .reveal-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.8s ease-in-out, opacity 0.5s ease-in-out, margin-top 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Container for the entire page -->
+    <div class="min-h-screen flex flex-col items-center container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Initial Question Section -->
+        <section id="initial-question" class="w-full max-w-4xl text-center">
+            <h1 class="text-2xl font-bold text-slate-400 uppercase tracking-widest mb-8">Activador de Reflexión</h1>
+            <div class="bg-slate-800/50 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+                <div class="aspect-w-16 aspect-h-9">
+                    <img src="./img/oro_al.webp" 
+                         alt="Una imagen contrastando lingotes de oro brillante con barras de aluminio opaco" 
+                         class="w-full h-full object-cover">
+                </div>
+                <div class="p-8 md:p-12">
+                    <h2 class="text-3xl md:text-5xl font-black text-slate-100 leading-tight">
+                        ¿Por qué el <span class="gradient-text">oro</span> es más costoso que el <span class="text-slate-400">aluminio</span>?
+                    </h2>
+                </div>
+            </div>
+            <button onclick="toggleSection(this, 'twist', 'Revelar Pista Histórica', 'Ocultar Pista')" class="mt-8 bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-indigo-500 transition-all transform hover:scale-105">
+                Revelar Pista Histórica
+            </button>
+        </section>
+
+        <!-- Historical Twist Section (Initially Hidden) -->
+        <section id="twist" class="w-full max-w-5xl text-center reveal-content">
+            <div class="mt-8 p-8 md:p-12 bg-slate-800 rounded-2xl border border-slate-700">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="text-left">
+                        <h3 class="text-3xl md:text-4xl font-bold text-slate-100">El Giro Inesperado</h3>
+                        <p class="mt-4 text-xl text-slate-300">
+                            A mediados del siglo XIX, <strong>¡el aluminio era más valioso que el oro!</strong>
+                        </p>
+                        <p class="mt-4 text-slate-400">
+                            Napoleón III agasajaba a sus invitados con cubiertos de aluminio, y la punta del Monumento a Washington se hizo de este metal por ser el más exótico de la época.
+                        </p>
+                        <p class="mt-6 text-lg text-sky-300 border-l-4 border-sky-400 pl-4">
+                            <strong>¿Por qué?</strong> Porque aunque el mineral era abundante, no existía una tecnología eficiente para extraerlo. El proceso era tan complejo y costoso que el producto final era una verdadera rareza.
+                        </p>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1588282322673-c31965a75c3e?q=80&w=2070&auto=format&fit=crop" 
+                         alt="Monumento a Washington" class="rounded-lg object-cover w-full h-full shadow-lg">
+                </div>
+                <button onclick="toggleSection(this, 'analogy', 'Conectar con la IA', 'Ocultar Conexión')" class="mt-8 bg-teal-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-teal-500 transition-all transform hover:scale-105">
+                    Conectar con la IA
+                </button>
+            </div>
+        </section>
+
+        <!-- AI Analogy Section (Initially Hidden) -->
+        <section id="analogy" class="w-full max-w-6xl text-center reveal-content">
+            <div class="mt-8 p-8 md:p-12 bg-slate-800/80 backdrop-blur-sm rounded-2xl border border-slate-700">
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-100 mb-8">El Puente Conceptual hacia la IA</h3>
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <!-- Card 1: Mineral -->
+                    <div class="bg-slate-900/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-xl font-bold text-amber-400 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>El Mineral = Los Datos</h4>
+                        <p class="mt-2 text-slate-400"><strong class="text-slate-300">Aluminio (Bauxita):</strong> Abundante como el "Big Data". Datos masivos, pero en bruto y de poco valor directo.</p>
+                        <p class="mt-2 text-slate-400"><strong class="text-slate-300">Oro:</strong> Escaso como los "Datos de Calidad". Datos curados, etiquetados y listos para una tarea específica.</p>
+                    </div>
+                    <!-- Card 2: Process -->
+                    <div class="bg-slate-900/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-xl font-bold text-sky-400 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>El Proceso = Los Modelos IA</h4>
+                        <p class="mt-2 text-slate-400">El <strong class="text-slate-300">proceso Hall-Héroult</strong> fue la tecnología que abarató el aluminio. Los <strong class="text-slate-300">Modelos de IA</strong> son nuestra tecnología para "refinar" la abundancia de datos y extraer su valor.</p>
+                    </div>
+                    <!-- Card 3: Artisan -->
+                    <div class="bg-slate-900/50 p-6 rounded-lg border border-slate-700">
+                        <h4 class="text-xl font-bold text-fuchsia-400 flex items-center"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>El Artesano = El Prompt</h4>
+                        <p class="mt-2 text-slate-400">Tener un modelo potente no es suficiente. El <strong class="text-slate-300">`prompt`</strong> es la habilidad humana para dar la instrucción correcta y transformar el potencial de la IA en un resultado valioso y específico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Section -->
+        <footer class="w-full mt-12 flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./la-dama-y-el-caballero.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver
+            </a>
+            <a href="./evolucion_IA.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                Continuar la Expedición
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(button, sectionId, revealText, hideText) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                if (section.style.maxHeight) {
+                    // --- Hide Section ---
+                    section.style.maxHeight = null;
+                    section.style.opacity = 0;
+                    section.style.marginTop = '0';
+                    button.textContent = revealText;
+                } else {
+                    // --- Show Section ---
+                    section.style.maxHeight = section.scrollHeight + "px";
+                    section.style.opacity = 1;
+                    section.style.marginTop = '2rem';
+                    button.textContent = hideText;
+                }
+            }
+        }
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

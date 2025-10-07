@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Cómo nos comunicamos? - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #22d3ee, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* --- Flowchart Animation Styles --- */
+        .flow-element {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .flow-element.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        @keyframes pulse-arrow {
+            0%, 100% { color: #67e8f9; /* cyan-300 */ }
+            50% { color: #a5f3fc; /* cyan-200 */ }
+        }
+        .flow-arrow.is-visible {
+            animation: pulse-arrow 1.5s infinite;
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .modal-content {
+            transition: transform 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Container for the entire page -->
+    <div class="container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">¿Cómo nos comunicamos e interactuamos?</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400">
+                Antes de hablar con una IA, recordemos el proceso más humano que existe.
+            </p>
+        </header>
+
+        <!-- Flowchart Section -->
+        <section id="flowchart" class="mb-16">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-8">
+                <!-- Emisor -->
+                <div class="flow-element text-center p-6 bg-slate-800/50 rounded-2xl border border-slate-700 w-48 h-48 flex flex-col justify-center items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mb-2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <h3 class="text-2xl font-bold text-slate-100">Emisor</h3>
+                </div>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flow-element flow-arrow hidden md:block text-slate-600"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flow-element flow-arrow md:hidden rotate-90 text-slate-600"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+
+                <!-- Mensaje -->
+                <div class="flow-element text-center p-6 bg-slate-800/50 rounded-2xl border border-slate-700 w-48 h-48 flex flex-col justify-center items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mb-2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <h3 class="text-2xl font-bold text-slate-100">Mensaje</h3>
+                </div>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flow-element flow-arrow hidden md:block text-slate-600"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flow-element flow-arrow md:hidden rotate-90 text-slate-600"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+
+                <!-- Receptor -->
+                <div class="flow-element text-center p-6 bg-slate-800/50 rounded-2xl border border-slate-700 w-48 h-48 flex flex-col justify-center items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 mb-2"><path d="M15 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <h3 class="text-2xl font-bold text-slate-100">Receptor</h3>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p class="text-slate-400 text-lg">...a través de un <strong class="text-slate-200">Canal</strong> (la voz, un texto, un gesto).</p>
+            </div>
+        </section>
+
+        <!-- Reflection and Game Section -->
+        <section class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            <!-- Reflection -->
+            <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                <h3 class="text-3xl font-bold text-slate-100">Puntos de Reflexión</h3>
+                <ul class="mt-4 space-y-3 list-disc list-inside text-lg text-slate-300">
+                    <li>¿Qué importa realmente en este proceso?</li>
+                    <li>¿Cómo logramos que sea efectivo?</li>
+                    <li class="text-slate-400">(Contexto, intención, claridad, empatía...)</li>
+                </ul>
+            </div>
+            <!-- Game -->
+            <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 flex flex-col justify-center items-center text-center">
+                 <h3 class="text-3xl font-bold text-slate-100">Dinámica de Grupo</h3>
+                 <p class="mt-2 text-slate-400">Vamos a probar la fidelidad de nuestro canal de comunicación.</p>
+                 <button onclick="openModal()" class="mt-4 bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-semibold py-3 px-6 rounded-lg hover:bg-cyan-500/40 transition-colors">
+                    Jugar a "La Espalda Lectora"
+                 </button>
+            </div>
+        </section>
+        
+        <!-- Navigation Section -->
+        <footer class="w-full mt-16 flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./tipos_ia.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver
+            </a>
+            <a href="./arte_preguntar.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                Continuar la Expedición
+            </a>
+        </footer>
+    </div>
+    
+    <!-- Modal for "La Espalda Lectora" Game -->
+    <div id="game-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden opacity-0">
+        <div onclick="closeModal()" class="modal-overlay absolute inset-0 bg-slate-900/80 backdrop-blur-sm opacity-0"></div>
+        <div class="modal-content bg-slate-800 w-full max-w-lg p-8 rounded-2xl border border-slate-700 shadow-2xl transform scale-95">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-2xl font-bold text-slate-100">Juego: La Espalda Lectora</h2>
+                <button onclick="closeModal()" class="text-slate-500 hover:text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="text-slate-300 space-y-4">
+                <p><strong>Objetivo:</strong> Demostrar cómo la interpretación y el "ruido" en el canal afectan al mensaje.</p>
+                <ol class="list-decimal list-inside space-y-2">
+                    <li>Dividir el salón en dos grupos iguales y formar una fila en cada uno, mirando en la misma dirección.</li>
+                    <li>El líder del taller le mostrará una palabra o un dibujo simple a la última persona de cada fila.</li>
+                    <li>Esta persona "dibujará" con su dedo el concepto en la espalda de la persona que tiene adelante.</li>
+                    <li>El proceso se repite en cadena hasta llegar a la primera persona de la fila.</li>
+                    <li>La primera persona dibujará en un papel o dirá en voz alta lo que entendió. ¡Comparemos el resultado con el mensaje original!</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('game-modal');
+        const modalOverlay = modal.querySelector('.modal-overlay');
+        const modalContent = modal.querySelector('.modal-content');
+
+        function openModal() {
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalOverlay.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalOverlay.classList.add('opacity-0');
+            modalContent.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Match transition duration
+        }
+
+        // --- Flowchart Animation ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const flowchart = document.getElementById('flowchart');
+            const elements = flowchart.querySelectorAll('.flow-element');
+
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting) {
+                    let delay = 0;
+                    elements.forEach(el => {
+                        setTimeout(() => {
+                            el.classList.add('is-visible');
+                        }, delay);
+                        delay += 300; // Stagger the animation
+                    });
+                    observer.unobserve(flowchart); // Animate only once
+                }
+            }, { threshold: 0.5 });
+
+            observer.observe(flowchart);
+        });
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+</body>
+</html>

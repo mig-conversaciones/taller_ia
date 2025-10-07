@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cierre de la Expedición - Feedback</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="min-h-screen flex flex-col justify-center items-center container mx-auto px-4 py-16 text-center">
+        <!-- Header Section -->
+        <header class="mb-8">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">Cierre de la Expedición</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-400">
+                Tu opinión es el mapa para nuestros futuros viajes. Por favor, evalúa la jornada escaneando el código QR.
+            </p>
+        </header>
+
+        <!-- QR Code Section -->
+        <section class="w-full max-w-sm mb-8">
+            <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700 shadow-2xl">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=512x512&data=https://herramientascab.com/taller_ia/feedback.html&bgcolor=0f172a&color=cbd5e1&qzone=1" 
+                     alt="Código QR para el formulario de feedback"
+                     class="w-full h-full rounded-lg">
+            </div>
+            <p class="mt-4 text-slate-500 text-sm">O visita: <a href="https://herramientascab.com/taller_ia/feedback.html" target="_blank" class="underline hover:text-sky-400">herramientascab.com/taller_ia/feedback.html</a></p>
+        </section>
+
+        <!-- Final Message -->
+        <div class="mb-12">
+            <p class="text-2xl font-bold text-slate-200">¡Gracias por ser parte de esta expedición!</p>
+        </div>
+
+        <!-- Navigation Section -->
+        <footer class="w-full flex justify-center items-center">
+            <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" /></svg>
+                Volver al Mapa
+            </a>
+        </footer>
+    </div>
+	
+</body>
+</html>

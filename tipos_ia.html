@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Por Qué Ponerle Apellido? - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        /* Styles for the reveal content */
+        .reveal-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out, opacity 0.5s ease-in-out, margin-top 0.7s ease-in-out;
+        }
+
+        /* Timeline Styles */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #1e293b; /* bg-slate-800 */
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            width: 100%;
+        }
+        
+        /* Mobile first: all items on one side */
+        .timeline-content {
+            padding-left: 1.5rem; /* 24px */
+        }
+        .timeline-container::before {
+            left: 0;
+            transform: translateX(0);
+        }
+
+        /* Desktop: alternating sides */
+        @media (min-width: 768px) {
+            .timeline-container::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .timeline-item {
+                width: 50%;
+                padding: 0 2rem;
+            }
+            .timeline-item:nth-child(odd) {
+                align-self: flex-start;
+                padding-right: 3rem;
+            }
+            .timeline-item:nth-child(even) {
+                align-self: flex-end;
+                padding-left: 3rem;
+            }
+            .timeline-content {
+                padding-left: 0;
+            }
+        }
+
+        /* Active state for timeline item */
+        .timeline-card.is-active {
+            border-color: var(--active-color);
+            box-shadow: 0 0 15px 0 rgba(var(--active-rgb), 0.3);
+        }
+        .chevron {
+            transition: transform 0.3s ease-in-out;
+        }
+        .timeline-card.is-active .chevron {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Container for the entire page -->
+    <div class="container mx-auto px-4 py-8 md:py-16">
+
+        <!-- Header Section -->
+        <header class="text-center mb-16">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">¿Por Qué Ponerle Apellido?</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400">
+                "IA Generativa" es el nombre de la familia. Conozcamos a sus miembros más destacados, cada uno con su propia especialidad y "apellido".
+            </p>
+        </header>
+
+        <!-- Timeline Section -->
+        <div class="relative flex flex-col items-center timeline-container">
+
+            <!-- Tipo 1: Texto -->
+            <div class="timeline-item mb-12">
+                <div class="timeline-content">
+                    <div class="timeline-card bg-slate-800/50 p-6 rounded-2xl border border-slate-700 transition-all duration-300" style="--active-color: #38bdf8; --active-rgb: 56, 189, 248;">
+                        <div onclick="toggleDetails(this)" class="flex justify-between items-center cursor-pointer">
+                            <h3 class="text-2xl font-bold text-slate-100 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-sky-400"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+                                Generación de Texto
+                            </h3>
+                            <svg class="chevron h-6 w-6 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                        </div>
+                        <p class="mt-2 text-slate-400">Crea desde correos y poemas hasta guiones y artículos complejos, entendiendo y replicando el lenguaje humano.</p>
+                        <div class="reveal-content">
+                            <p class="mt-4 text-slate-300 border-l-2 border-sky-400/50 pl-4">
+                                <strong>Plataformas de Ejemplo:</strong> OpenAI (GPT-4), Google (Gemini), Anthropic (Claude), Mistral AI.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipo 2: Imagen -->
+            <div class="timeline-item mb-12">
+                <div class="timeline-content">
+                    <div class="timeline-card bg-slate-800/50 p-6 rounded-2xl border border-slate-700 transition-all duration-300" style="--active-color: #818cf8; --active-rgb: 129, 140, 248;">
+                        <div onclick="toggleDetails(this)" class="flex justify-between items-center cursor-pointer">
+                            <h3 class="text-2xl font-bold text-slate-100 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-indigo-400"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                Generación de Imagen
+                            </h3>
+                            <svg class="chevron h-6 w-6 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                        </div>
+                        <p class="mt-2 text-slate-400">Transforma descripciones de texto (prompts) en imágenes fotorrealistas, pinturas, dibujos y arte digital.</p>
+                        <div class="reveal-content">
+                            <p class="mt-4 text-slate-300 border-l-2 border-indigo-400/50 pl-4">
+                                <strong>Plataformas de Ejemplo:</strong> Midjourney, DALL-E 3 (OpenAI), Stable Diffusion, Adobe Firefly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipo 3: Código -->
+            <div class="timeline-item mb-12">
+                <div class="timeline-content">
+                    <div class="timeline-card bg-slate-800/50 p-6 rounded-2xl border border-slate-700 transition-all duration-300" style="--active-color: #c084fc; --active-rgb: 192, 132, 252;">
+                        <div onclick="toggleDetails(this)" class="flex justify-between items-center cursor-pointer">
+                            <h3 class="text-2xl font-bold text-slate-100 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-fuchsia-400"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                Generación de Código
+                            </h3>
+                            <svg class="chevron h-6 w-6 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                        </div>
+                        <p class="mt-2 text-slate-400">Asiste a los desarrolladores escribiendo, completando, depurando y traduciendo código en múltiples lenguajes.</p>
+                        <div class="reveal-content">
+                            <p class="mt-4 text-slate-300 border-l-2 border-fuchsia-400/50 pl-4">
+                                <strong>Plataformas de Ejemplo:</strong> GitHub Copilot, Amazon CodeWhisperer, Replit AI, Tabnine.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tipo 4: Audio y Música -->
+            <div class="timeline-item mb-12">
+                <div class="timeline-content">
+                    <div class="timeline-card bg-slate-800/50 p-6 rounded-2xl border border-slate-700 transition-all duration-300" style="--active-color: #f472b6; --active-rgb: 244, 114, 182;">
+                        <div onclick="toggleDetails(this)" class="flex justify-between items-center cursor-pointer">
+                            <h3 class="text-2xl font-bold text-slate-100 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-pink-400"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                                Generación de Audio y Música
+                            </h3>
+                            <svg class="chevron h-6 w-6 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                        </div>
+                        <p class="mt-2 text-slate-400">Compone música, crea efectos de sonido o clona voces a partir de descripciones de texto o muestras de audio.</p>
+                        <div class="reveal-content">
+                            <p class="mt-4 text-slate-300 border-l-2 border-pink-400/50 pl-4">
+                                <strong>Plataformas de Ejemplo:</strong> Suno AI, Udio, ElevenLabs (voces), Soundraw.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tipo 5: Video -->
+            <div class="timeline-item mb-12">
+                <div class="timeline-content">
+                    <div class="timeline-card bg-slate-800/50 p-6 rounded-2xl border border-slate-700 transition-all duration-300" style="--active-color: #10b981; --active-rgb: 16, 185, 129;">
+                        <div onclick="toggleDetails(this)" class="flex justify-between items-center cursor-pointer">
+                            <h3 class="text-2xl font-bold text-slate-100 flex items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-emerald-500"><rect width="20" height="20" x="2" y="2" rx="2.18" ry="2.18"/><path d="m7 2 7.41 7.41a2 2 0 0 1 0 2.82L7 22"/><path d="M17 2v20"/></svg>
+                                Generación de Video
+                            </h3>
+                            <svg class="chevron h-6 w-6 text-slate-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                        </div>
+                        <p class="mt-2 text-slate-400">La frontera más reciente. Crea clips de video a partir de texto o imágenes, animando conceptos y escenas.</p>
+                        <div class="reveal-content">
+                            <p class="mt-4 text-slate-300 border-l-2 border-emerald-500/50 pl-4">
+                                <strong>Plataformas de Ejemplo:</strong> OpenAI (Sora), Runway, Pika Labs, Luma AI.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Section -->
+        <footer class="w-full mt-16 flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./evolucion_ia.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver
+            </a>
+            <a href="./comunicacion_real.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                Continuar la Expedición
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        function toggleDetails(headerElement) {
+            const card = headerElement.closest('.timeline-card');
+            const content = card.querySelector('.reveal-content');
+            
+            card.classList.toggle('is-active');
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                content.style.opacity = 0;
+                content.style.marginTop = '0';
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                content.style.opacity = 1;
+                content.style.marginTop = '1rem';
+            }
+        }
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+</body>
+</html>

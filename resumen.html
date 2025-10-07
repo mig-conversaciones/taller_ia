@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitácora de la Expedición - Resumen</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .summary-card {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="min-h-screen flex flex-col justify-center items-center container mx-auto px-4 py-16">
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">¿Qué hemos aprendido hasta ahora?</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400">
+                Recapitulando los descubrimientos clave de nuestra expedición. Esta es nuestra bitácora de viaje.
+            </p>
+        </header>
+
+        <!-- Summary Cards Section -->
+        <section class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- Card 1: Valor y Contexto -->
+            <div class="summary-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-amber-400 mb-3">1. El Valor depende del Contexto</h3>
+                <p class="text-slate-300">Como el oro y el aluminio, el valor de los datos no es absoluto. Depende de nuestra capacidad para procesarlos y darles un propósito. La IA es nuestro "proceso de refinamiento".</p>
+            </div>
+
+            <!-- Card 2: Niveles de IA -->
+            <div class="summary-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-sky-400 mb-3">2. La IA tiene Niveles</h3>
+                <p class="text-slate-300">Hemos viajado desde las <strong class="text-slate-100">Máquinas Reactivas</strong> (como Deep Blue) hasta la <strong class="text-slate-100">Memoria Limitada</strong> (la IA actual), con la vista puesta en la Teoría de la Mente y la Autoconciencia.</p>
+            </div>
+
+            <!-- Card 3: Apellidos de la IA -->
+            <div class="summary-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-indigo-400 mb-3">3. La IA Generativa tiene "Apellidos"</h3>
+                <p class="text-slate-300">No existe una única "IA". Hay especialistas en <strong class="text-slate-100">Texto, Imagen, Código, Audio y Video</strong>. Cada uno es una herramienta diferente para una tarea específica.</p>
+            </div>
+
+            <!-- Card 4: Comunicación -->
+            <div class="summary-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-fuchsia-400 mb-3">4. La Comunicación es la Base</h3>
+                <p class="text-slate-300">El modelo <strong class="text-slate-100">Emisor-Mensaje-Receptor</strong> no solo aplica a los humanos. La interfaz de chat nos permite "hablar" con la IA usando esta estructura que ya dominamos.</p>
+            </div>
+
+            <!-- Card 5: El Prompt es Clave -->
+            <div class="summary-card p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold text-pink-400 mb-3">5. El Prompt es el Mensaje Perfecto</h3>
+                <p class="text-slate-300">Para que nuestra comunicación con la IA sea efectiva, nuestro mensaje (el prompt) debe ser claro. La estructura <strong class="text-slate-100">RCTFt</strong> es nuestro mapa para lograrlo.</p>
+            </div>
+
+            <!-- Card 6: Próxima Etapa -->
+            <div class="summary-card p-8 rounded-2xl flex flex-col justify-center items-center text-center bg-slate-800/80">
+                 <h3 class="text-2xl font-bold text-emerald-400 mb-3">Aún Hay Más por Descubrir</h3>
+                <p class="text-slate-300">Con las bases firmes, estamos listos para explorar algunos trucos y herramientas avanzadas.</p>
+            </div>
+
+        </section>
+
+        <!-- Navigation Section -->
+        <footer class="w-full mt-16 flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./temporizador.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver
+            </a>
+            <a href="./video_mendigo.html" class="inline-block bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg py-4 px-8 rounded-lg shadow-lg hover:scale-105 transform transition-transform duration-300">
+                Explorar Siguientes Tips
+            </a>
+		
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+
+        </footer>
+    </div>
+
+</body>
+</html>

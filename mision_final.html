@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Final - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #f59e0b, #facc15, #eab308);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .mission-card {
+            background-color: rgba(30, 41, 59, 0.5);
+            border: 1px solid #475569; /* border-slate-600 */
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="min-h-screen flex flex-col justify-center items-center container mx-auto px-4 py-16">
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <p class="text-lg font-bold uppercase tracking-wider text-amber-400 mb-2">EL TESORO</p>
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">Nuestro Entregable de la Tarde</span>
+            </h1>
+            <p class="max-w-3xl mx-auto text-lg md:text-xl text-slate-400">
+                Ha llegado el momento de aplicar todo lo explorado. ¡Manos a la obra, tripulación!
+            </p>
+        </header>
+
+        <!-- Mission Details Section -->
+        <section class="w-full max-w-4xl">
+            <div class="mission-card p-8 md:p-12 rounded-2xl shadow-2xl">
+                <p class="text-xl text-slate-200 leading-relaxed text-center">
+                    Al final de nuestra expedición, cada equipo de exploradores habrá diseñado y documentado un <strong class="text-white">prototipo de una actividad de aprendizaje para sus aprendices, utilizando IA Generativa como herramienta de creación.</strong>
+                </p>
+
+                <hr class="my-8 border-slate-700">
+
+                <h3 class="text-2xl font-bold text-center text-slate-100 mb-6">Este prototipo deberá incluir:</h3>
+
+                <ul class="space-y-6">
+                    <li class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center font-bold text-xl">1</div>
+                        <div>
+                            <h4 class="font-bold text-xl text-slate-100">Nombre y Objetivo</h4>
+                            <p class="text-slate-400">Define claramente cómo se llama la actividad y qué competencia o resultado de aprendizaje busca alcanzar el <strong class="text-slate-200">aprendiz</strong>.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 flex items-center justify-center font-bold text-xl">2</div>
+                        <div>
+                            <h4 class="font-bold text-xl text-slate-100">Descripción Paso a Paso</h4>
+                            <p class="text-slate-400">Detalla la secuencia de acciones que el <strong class="text-slate-200">aprendiz</strong> debe seguir para completar la actividad (él no necesariamente usa IA).</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-400 flex items-center justify-center font-bold text-xl">3</div>
+                        <div>
+                            <h4 class="font-bold text-xl text-slate-100">Herramientas de IA del Instructor</h4>
+                            <p class="text-slate-400">Lista las plataformas de IA que <strong class="text-slate-200">TÚ (el instructor)</strong> usaste para diseñar, crear o enriquecer esta actividad y explica cómo te ayudaron.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-4">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-xl">4</div>
+                        <div>
+                            <h4 class="font-bold text-xl text-slate-100">Recurso Creado con IA</h4>
+                            <p class="text-slate-400">Muestra un ejemplo del recurso o material que <strong class="text-slate-200">creaste CON la IA</strong> (una imagen, un texto, un guion, etc.) y que el aprendiz usaría en la actividad.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Navigation Section -->
+        <footer class="w-full mt-16 flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./herramientas.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver a Herramientas
+            </a>
+			
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+
+        </footer>
+    </div>
+
+</body>
+</html>

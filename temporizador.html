@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiempo de Exploración - Expedición IA</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./img/ico.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Applying the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* bg-slate-900 */
+            color: #cbd5e1; /* text-slate-300 */
+        }
+
+        /* Styling for the gradient text */
+        .gradient-text {
+            background: linear-gradient(90deg, #10b981, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        /* Timer progress circle */
+        #progress-circle {
+            transition: stroke-dashoffset 1s linear;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Main Content Area -->
+    <div id="main-content" class="min-h-screen flex flex-col justify-center items-center container mx-auto px-4 py-8">
+        <!-- Header Section -->
+        <header class="text-center mb-8">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                <span class="gradient-text">Tiempo de Exploración</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg md:text-xl text-slate-400">
+                Una pausa para un café, recargar ideas y prepararnos para la siguiente etapa de nuestra expedición.
+            </p>
+        </header>
+
+        <!-- Timer Section -->
+        <section class="relative w-80 h-80 md:w-96 md:h-96 flex justify-center items-center mb-8">
+            <svg class="absolute w-full h-full" viewBox="0 0 100 100">
+                <circle class="text-slate-700" stroke-width="7" cx="50" cy="50" r="45" fill="transparent"></circle>
+                <circle id="progress-circle" class="text-cyan-400" stroke-width="7" cx="50" cy="50" r="45" fill="transparent" stroke-linecap="round"></circle>
+            </svg>
+            <div id="timer-display" class="text-7xl md:text-8xl font-black text-slate-100 tabular-nums">30:00</div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="flex items-center gap-4 mb-16">
+            <button id="start-pause-btn" class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold py-3 px-6 rounded-lg hover:bg-emerald-500/40 transition-colors">
+                Iniciar
+            </button>
+            <button id="reset-btn" class="bg-rose-500/20 text-rose-300 border border-rose-500/30 font-semibold py-3 px-6 rounded-lg hover:bg-rose-500/40 transition-colors">
+                Reiniciar
+            </button>
+        </section>
+
+        <!-- Navigation Section -->
+        <footer class="w-full flex flex-col sm:flex-row justify-center items-center gap-6 text-center">
+            <a href="./arte_preguntar.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
+                Volver
+            </a>
+            <a href="./resumen.html" class="inline-block bg-gray-500 text-gray-300 font-bold text-lg py-4 px-8 rounded-lg shadow-lg cursor-not-allowed" aria-disabled="true">
+                Continuar (Próximamente)
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        const DURATION = 30 * 60; // 30 minutes in seconds
+
+        const timerDisplay = document.getElementById('timer-display');
+        const startPauseBtn = document.getElementById('start-pause-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const progressCircle = document.getElementById('progress-circle');
+
+        const radius = progressCircle.r.baseVal.value;
+        const circumference = 2 * Math.PI * radius;
+        progressCircle.style.strokeDasharray = circumference;
+
+        let timeLeft = DURATION;
+        let timerInterval = null;
+        let isPaused = true;
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function updateProgress() {
+            const progress = (DURATION - timeLeft) / DURATION;
+            const offset = circumference * (1 - progress);
+            progressCircle.style.strokeDashoffset = offset;
+        }
+
+        function startTimer() {
+            if (timeLeft <= 0) return;
+            isPaused = false;
+            startPauseBtn.textContent = 'Pausar';
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                updateProgress();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timerDisplay.textContent = "¡Listos!";
+                    startPauseBtn.textContent = 'Finalizado';
+                    startPauseBtn.disabled = true;
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isPaused = true;
+            startPauseBtn.textContent = 'Continuar';
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isPaused = true;
+            timeLeft = DURATION;
+            updateTimerDisplay();
+            updateProgress();
+            startPauseBtn.textContent = 'Iniciar';
+            startPauseBtn.disabled = false;
+        }
+
+        startPauseBtn.addEventListener('click', () => {
+            if (isPaused) {
+                startTimer();
+            } else {
+                pauseTimer();
+            }
+        });
+
+        resetBtn.addEventListener('click', resetTimer);
+
+        // Initial setup
+        updateTimerDisplay();
+        updateProgress();
+    </script>
+	<footer class="w-full mt-16 flex flex-col items-center gap-8 text-center px-4">
+    
+    <!-- Botón para volver al mapa principal -->
+    <div>
+        <a href="./index.html" class="inline-block bg-slate-700 text-slate-300 font-bold text-lg py-3 px-6 rounded-lg shadow-lg hover:bg-slate-600 transform transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3" />
+            </svg>
+            Volver al Mapa de la Expedición
+        </a>
+    </div>
+    
+    <!-- Créditos y Derechos Reservados -->
+    <div class="border-t border-slate-800 w-full max-w-4xl pt-8">
+        <p class="text-slate-500 text-sm">&copy; 2025 Migdonio Dediego - Instructor SENA CAB. Todos los derechos reservados.</p>
+    </div>
+
+</footer>
+</body>
+</html>
